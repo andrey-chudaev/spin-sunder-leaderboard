@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: spin-sunder-leaderboard
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node index.js
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: SCORE_SALT
+        sync: false
+      - key: ADMIN_KEY
+        generateValue: true
+      - key: NODE_ENV
+        value: production
